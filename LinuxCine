@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# LinuxCine Brasil — lançador de um clique
+set -e
+
+APP_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON="$APP_DIR/venv/bin/python3"
+
+# Reaproveita o ambiente do LinuxTV quando ainda não há venv próprio.
+if [ ! -x "$PYTHON" ] && [ -x "$(dirname -- "$APP_DIR")/linuxtv/venv/bin/python3" ]; then
+    PYTHON="$(dirname -- "$APP_DIR")/linuxtv/venv/bin/python3"
+fi
+
+if [ ! -x "$PYTHON" ]; then
+    PYTHON="$(command -v python3 || true)"
+fi
+
+if [ -z "$PYTHON" ]; then
+    echo "Erro: Python 3 não encontrado." >&2
+    exit 1
+fi
+
+cd "$APP_DIR"
+exec "$PYTHON" "$APP_DIR/linuxcine.py" "$@"

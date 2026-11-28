@@ -1,0 +1,97 @@
+LinuxCine Brasil v1.0.0 — Pacote Portátil para Linux
+=====================================================
+TV ao vivo + filmes + séries + nuvens estilo UniCine.
+
+O LinuxCine mantém TODOS os recursos do LinuxTV Brasil e acrescenta o
+gerenciamento de nuvens de filmes e séries: você adiciona suas próprias
+listas e o app organiza o catálogo, como acontece no UniCine. O aplicativo
+não fornece conteúdo — ele reproduz listas que você adiciona.
+
+Conteúdo do pacote:
+- linuxcine.py          : Aplicativo nativo em Python + PySide6 (Qt6 + FFmpeg)
+- LinuxCine             : Lançador de um clique (usa venv próprio ou o do LinuxTV)
+- LinuxCine.sh          : Lançador alternativo simples
+- instalar_e_rodar.sh   : Instala dependências, cria atalho no menu e executa
+- clouds.json           : Nuvens cadastradas ( já vem com a nuvem Novaro )
+- unicine_catalog.json  : Catálogo embutido (3.600 títulos das nuvens do Novaro)
+- config.json           : Configurações gerais (copiadas do LinuxTV)
+- history.json          : Histórico (copiado do LinuxTV)
+- playlist_cache.json   : Cache de listas (copiado do LinuxTV)
+- thumb_cache/, meta_cache/ : Caches locais de imagens e metadados
+- linuxcine.svg         : Ícone do aplicativo
+- requirements.txt      : Dependências Python
+
+NOVIDADE — ☁ NUVENS DE FILMES E SÉRIES
+--------------------------------------
+Abra a aba "☁ NUVENS" no menu ou clique no botão ☁ na barra superior.
+Lá você pode:
+- Adicionar, editar, remover e ativar/desativar nuvens
+- Buscar títulos dentro das nuvens
+- Recarregar todas as fontes
+- Gerenciar as mesmas nuvens em Ajustes (👤 → "Nuvens de Filmes e Séries")
+
+Formatos aceitos para uma nuvem:
+- M3U / M3U8 (inclusive com #EXTINF e group-title)
+- JSON (lista direta, {items:[...]}, {filmes:[...]}, {series:[...]}, etc.)
+- TXT / CSV ("Nome, URL", "Nome | URL", "Nome; URL" ou uma URL por linha)
+- ZIP contendo qualquer um dos formatos acima
+- Arquivo local (caminho absoluto) de qualquer um desses formatos
+
+A nuvem Novaro ("https://rebrand.ly/e9jyuq4") vem com catálogo embutido:
+3.600 títulos das 13 nuvens do pacote aparecem na aba "☁ NUVENS", no VOD,
+no filtro "☁ Nuvens" e na busca global, com poster, nota e tipo (filme/série).
+
+O arquivo unicine_catalog.json contém apenas metadados — sem token, login,
+credencial ou URL de stream. Por isso, ao abrir um título do catálogo, o
+LinuxCine avisa que o stream não está incluído. Para reproduzir, adicione uma
+playlist M3U/M3U8/JSON com a URL de mídia em ☁ NUVENS. O restante das nuvens
+continua funcionando normalmente com M3U/M3U8, JSON, TXT/CSV e ZIP.
+
+ASSOCIAÇÃO AUTOMÁTICA DE STREAMS
+--------------------------------
+Ao adicionar uma nuvem/playlist com títulos que também existem no catálogo,
+o LinuxCine compara os nomes (desconsiderando acentos, ano, qualidade,
+"dublado/legendado" etc.) e associa a URL de mídia ao título do catálogo.
+Se a playlist trouxer episódios (S01E01, T02E05...), a série continua no
+catálogo e cada episódio aparece como um item reproduzível separado.
+Para ver quantos streams foram associados, clique no sino 🔔 no topo do app.
+
+Exemplo de M3U para associar (use as suas URLs reais):
+    #EXTM3U
+    #EXTINF:-1 group-title="Filmes",Clashing Through the Snow 2026 720P
+    https://SEU-SERVIDOR/filme.mp4
+
+O domínio "redbrand.ly" informado não resolve; o link correto é "rebrand.ly".
+O ZIP entregue por esse link contém um .dat proprietário, que não é decodificado:
+o catálogo embutido foi gerado separadamente e é usado para mostrar os títulos.
+
+Como instalar e executar em qualquer Linux (Wayland ou X11):
+1. Extraia o pacote em uma pasta (ex: ~/linuxplay):
+       unzip linuxcine.zip -d ~/linuxplay
+       cd ~/linuxplay
+
+2. Dê permissão de execução e rode o instalador:
+       chmod +x instalar_e_rodar.sh LinuxCine LinuxCine.sh
+       ./instalar_e_rodar.sh
+
+Obs. para Ubuntu / Debian / Mint:
+Se python3 -m venv falhar, instale antes:
+       sudo apt update && sudo apt install -y python3-venv
+
+Abrir com um clique (nesta máquina):
+- Menu do sistema / Noctalia: digite "linuxcine" e clique em "LinuxCine Brasil".
+- Área de trabalho: ícone "LinuxCine Brasil".
+- Direto pela pasta: ./LinuxCine
+
+Atalhos no aplicativo:
+- Clique simples em um canal/filme : abre na janela menor lateral
+- Duplo clique no vídeo/item      : abre em Tela Cheia
+- F                               : alterna Tela Cheia em qualquer aba
+- ESC                             : sai da Tela Cheia
+- PageUp / PageDown               : troca de canal (zapping)
+- R                               : reconecta o sinal
+- M                               : mudo
+- Ícone ⛛ ou 👤                   : adicione listas .m3u / .m3u8
+- Ícone ☁ ou aba ☁ NUVENS         : gerencie nuvens de filmes e séries
+
+Requisitos: Python 3, PySide6 e FFmpeg (instalados pelo instalador).

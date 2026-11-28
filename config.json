@@ -1,0 +1,18 @@
+{
+  "config_version": 3,
+  "enabled_sources": {
+    "iptv_org_br": true,
+    "pluto_br": true,
+    "samsung_br": true,
+    "iptv_org_sports": false,
+    "iptv_org_movies": false
+  },
+  "custom_playlist_url": "",
+  "volume": 100,
+  "aspect_ratio": "KeepAspectRatio",
+  "hide_offline": true,
+  "connect_timeout_sec": 12,
+  "max_retries": 2,
+  "tmdb_api_key": "",
+  "guide_seen": false
+}

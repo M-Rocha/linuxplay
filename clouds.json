@@ -1,0 +1,12 @@
+{
+  "config_version": 1,
+  "clouds": [
+    {
+      "id": "nuvem-novaro-rebrandly",
+      "name": "Nuvem Novaro (rebrand.ly)",
+      "url": "https://rebrand.ly/e9jyuq4",
+      "catalog": "unicine_catalog.json",
+      "enabled": true
+    }
+  ]
+}
